@@ -71,7 +71,7 @@
             --md-sys-color-on-surface: #e6e8f0;
             --md-sys-color-on-surface-variant: #9aa0b2;
             --md-sys-color-outline: #70768a;
-            --md-sys-color-outline-variant: #2f3445;
+            --md-sys-color-outline-variant: transparent;
         }
 
         /* Полная фиксация экрана как в нативном приложении */
@@ -87,21 +87,28 @@
             touch-action: pan-y;
             user-select: none;
             -webkit-user-select: none;
+            -webkit-touch-callout: none;
             background-color: var(--md-sys-color-surface);
             color: var(--md-sys-color-on-surface);
             transition: background-color 0.35s ease, color 0.35s ease;
-            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Безопасные отступы для iOS (вырез и нижняя полоса) */
+        /* Безопасные отступы для iOS, Android и Telegram Mini App (safeAreaInset + contentSafeAreaInset) */
+        :root {
+            --tg-safe-top: 0px;
+            --tg-safe-bottom: 0px;
+            --tg-safe-left: 0px;
+            --tg-safe-right: 0px;
+        }
+
         .app-shell {
             display: flex;
             flex-direction: column;
             height: 100%;
-            padding-top: max(12px, env(safe-area-inset-top));
-            padding-bottom: max(16px, env(safe-area-inset-bottom));
-            padding-left: max(16px, env(safe-area-inset-left));
-            padding-right: max(16px, env(safe-area-inset-right));
+            padding-top: max(14px, env(safe-area-inset-top), var(--tg-safe-top));
+            padding-bottom: max(16px, env(safe-area-inset-bottom), var(--tg-safe-bottom));
+            padding-left: max(16px, env(safe-area-inset-left), var(--tg-safe-left));
+            padding-right: max(16px, env(safe-area-inset-right), var(--tg-safe-right));
         }
 
         /* Внутренний скролл только для контента, если экран слишком маленький */
@@ -167,7 +174,7 @@
             </div>
 
             <!-- Кнопка смены темы Material You -->
-            <button id="themeModalBtn" class="md-btn shrink-0 w-10 h-10 rounded-full bg-md-surface-container border border-md-outline-variant/60 flex items-center justify-center text-md-primary shadow-sm md-transition">
+            <button id="themeModalBtn" class="md-btn shrink-0 w-10 h-10 rounded-full bg-md-surface-container flex items-center justify-center text-md-primary shadow-sm md-transition">
                 <span class="material-symbols-outlined text-[20px]">palette</span>
             </button>
         </header>
@@ -176,7 +183,7 @@
         <main class="app-scroll flex flex-col gap-4 pb-2">
 
             <!-- КАРТОЧКА БАЛАНСА И КНОПКИ ВЫВОДА -->
-            <section class="rounded-[28px] bg-md-surface-container p-5 border border-md-outline-variant/50 shadow-sm md-transition relative overflow-hidden">
+            <section class="rounded-[28px] bg-md-surface-container p-5 shadow-sm md-transition relative overflow-hidden">
                 <div class="flex items-center justify-between mb-1">
                     <span class="text-xs font-medium text-md-on-surface-variant uppercase tracking-wider">Общий баланс</span>
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-[10px] font-bold">
@@ -197,7 +204,7 @@
                     </button>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2.5 mt-3 pt-3 border-t border-md-outline-variant/40">
+                <div class="grid grid-cols-2 gap-2.5 mt-3 pt-3 border-t border-md-surface-container-high">
                     <div class="flex items-center gap-2.5">
                         <div class="w-8 h-8 rounded-xl bg-md-surface-container-high flex items-center justify-center text-md-primary">
                             <span class="material-symbols-outlined text-[18px]">schedule</span>
@@ -220,13 +227,13 @@
             </section>
 
             <!-- ГЛАВНЫЙ ВИЗУАЛ: ТАЙМЕР 15 МИНУТ -->
-            <section class="flex-1 min-h-[300px] rounded-[32px] bg-md-surface-container p-5 border border-md-outline-variant/50 flex flex-col items-center justify-between relative overflow-hidden md-transition">
+            <section class="flex-1 min-h-[300px] rounded-[32px] bg-md-surface-container p-5 flex flex-col items-center justify-between relative overflow-hidden md-transition">
                 <!-- Неоновое фоновое свечение -->
                 <div id="bgGlow" class="absolute inset-0 m-auto w-56 h-56 rounded-full blur-[60px] opacity-0 transition-opacity duration-700 pointer-events-none" style="background-color: var(--md-sys-color-primary);"></div>
 
                 <!-- Верхний бейдж статуса -->
                 <div class="w-full flex items-center justify-center z-10">
-                    <div id="statusBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-md-surface-container-high text-xs font-semibold text-md-on-surface-variant border border-md-outline-variant/40 md-transition">
+                    <div id="statusBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-md-surface-container-high text-xs font-semibold text-md-on-surface-variant md-transition">
                         <span id="statusDot" class="w-2 h-2 rounded-full bg-md-outline"></span>
                         <span id="statusText">Готов к запуску</span>
                     </div>
@@ -247,7 +254,7 @@
                     </svg>
 
                     <!-- Внутренний круг со временем -->
-                    <div class="absolute w-[166px] h-[166px] rounded-full bg-md-surface/85 backdrop-blur-md border border-md-outline-variant/40 flex flex-col items-center justify-center text-center z-20 shadow-inner">
+                    <div class="absolute w-[166px] h-[166px] rounded-full bg-md-surface/85 backdrop-blur-md flex flex-col items-center justify-center text-center z-20 shadow-inner">
                         <span class="text-[10px] uppercase tracking-[0.2em] text-md-on-surface-variant font-semibold mb-0.5">Осталось</span>
                         <div class="font-mono text-4xl font-extrabold tracking-tight text-md-on-surface" id="timerDisplay">15:00</div>
                         <div class="mt-1.5 px-2.5 py-0.5 rounded-full bg-md-primary-container text-md-on-primary-container text-[10px] font-bold opacity-0 transition-opacity duration-300" id="activePill">
@@ -268,7 +275,7 @@
     <!-- МОДАЛЬНОЕ ОКНО: Рекламный видео-плеер (новый стиль, на весь экран мобильного) -->
     <div id="adModal" class="fixed inset-0 z-50 hidden flex-col bg-black text-white">
         <!-- Верхняя панель рекламы -->
-        <div class="flex items-center justify-between px-4 pb-3" style="padding-top: max(16px, env(safe-area-inset-top));">
+        <div class="flex items-center justify-between px-4 pb-3" style="padding-top: max(16px, env(safe-area-inset-top), var(--tg-safe-top));">
             <div class="flex items-center gap-2">
                 <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider border border-white/20">
                     Реклама
@@ -298,7 +305,7 @@
         </div>
 
         <!-- Нижняя полоса прогресса -->
-        <div class="px-4 pt-3" style="padding-bottom: max(24px, env(safe-area-inset-bottom));">
+        <div class="px-4 pt-3" style="padding-bottom: max(24px, env(safe-area-inset-bottom), var(--tg-safe-bottom));">
             <div class="w-full h-2 rounded-full bg-white/20 overflow-hidden">
                 <div id="adProgressBar" class="ad-progress-bar h-full rounded-full bg-md-primary" style="width: 0%;"></div>
             </div>
@@ -307,8 +314,8 @@
 
     <!-- МОДАЛЬНОЕ ОКНО: Вывод средств -->
     <div id="withdrawModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-0 sm:p-4">
-        <div class="w-full sm:max-w-sm rounded-t-[32px] sm:rounded-[32px] bg-md-surface-container p-6 border-t sm:border border-md-outline-variant/50 shadow-2xl" style="padding-bottom: max(24px, env(safe-area-inset-bottom));">
-            <div class="w-10 h-1 rounded-full bg-md-outline-variant mx-auto mb-5 sm:hidden"></div>
+        <div class="w-full sm:max-w-sm rounded-t-[32px] sm:rounded-[32px] bg-md-surface-container p-6 shadow-2xl" style="padding-bottom: max(24px, env(safe-area-inset-bottom), var(--tg-safe-bottom));">
+            <div class="w-10 h-1 rounded-full bg-md-surface-container-high mx-auto mb-5 sm:hidden"></div>
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-lg font-bold flex items-center gap-2">
                     <span class="material-symbols-outlined text-md-primary">payments</span>
@@ -328,7 +335,7 @@
                 <div>
                     <label class="text-xs text-md-on-surface-variant font-medium block mb-1.5">Реквизиты (TON / USDT TRC20)</label>
                     <input id="walletInput" type="text" placeholder="Введите адрес кошелька..."
-                           class="w-full h-12 px-4 rounded-2xl bg-md-surface border border-md-outline-variant/70 text-sm text-md-on-surface focus:outline-none focus:border-md-primary">
+                           class="w-full h-12 px-4 rounded-2xl bg-md-surface text-sm text-md-on-surface focus:outline-none focus:ring-2 focus:ring-md-primary">
                 </div>
                 <p class="text-[11px] text-md-on-surface-variant">
                     Минимальная сумма для вывода: <strong>50.00 PTS</strong>. Выплаты обрабатываются в конце расчётного периода.
@@ -343,8 +350,8 @@
 
     <!-- МОДАЛЬНОЕ ОКНО: Тема и расширенная палитра Material You -->
     <div id="themeModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-0 sm:p-4">
-        <div class="w-full sm:max-w-sm rounded-t-[32px] sm:rounded-[32px] bg-md-surface-container p-6 border-t sm:border border-md-outline-variant/50 shadow-2xl" style="padding-bottom: max(24px, env(safe-area-inset-bottom));">
-            <div class="w-10 h-1 rounded-full bg-md-outline-variant mx-auto mb-5 sm:hidden"></div>
+        <div class="w-full sm:max-w-sm rounded-t-[32px] sm:rounded-[32px] bg-md-surface-container p-6 shadow-2xl" style="padding-bottom: max(24px, env(safe-area-inset-bottom), var(--tg-safe-bottom));">
+            <div class="w-10 h-1 rounded-full bg-md-surface-container-high mx-auto mb-5 sm:hidden"></div>
             <div class="flex items-center justify-between mb-5">
                 <h3 class="text-lg font-bold flex items-center gap-2">
                     <span class="material-symbols-outlined text-md-primary">palette</span>
@@ -375,24 +382,88 @@
     </div>
 
     <!-- Toast-уведомление -->
-    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 rounded-full bg-md-on-surface text-md-surface text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300 -translate-y-4 whitespace-nowrap" style="margin-top: env(safe-area-inset-top);">
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 rounded-full bg-md-on-surface text-md-surface text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300 -translate-y-4 whitespace-nowrap" style="margin-top: max(env(safe-area-inset-top), var(--tg-safe-top));">
         Готово
     </div>
 
     <script>
         /* =====================================
-           1. ИНИЦИАЛИЗАЦИЯ TELEGRAM WEBAPP
+           1. ПОЛНАЯ ИНИЦИАЛИЗАЦИЯ TELEGRAM WEBAPP (Android / iOS)
            ===================================== */
         const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
         let userId = 'guest';
+
+        // Расчёт безопасных отступов для статус-бара, выреза и нативной шапки Telegram
+        function applyTelegramSafeAreas() {
+            if (!tg) return;
+            const root = document.documentElement;
+            const safe = tg.safeAreaInset || { top: 0, bottom: 0, left: 0, right: 0 };
+            const contentSafe = tg.contentSafeAreaInset || { top: 0, bottom: 0, left: 0, right: 0 };
+
+            const totalTop = (safe.top || 0) + (contentSafe.top || 0);
+            const totalBottom = Math.max(safe.bottom || 0, contentSafe.bottom || 0);
+            const totalLeft = Math.max(safe.left || 0, contentSafe.left || 0);
+            const totalRight = Math.max(safe.right || 0, contentSafe.right || 0);
+
+            // Дополнительный фолбэк для Android/iOS в полноэкранном режиме, если API вернул 0
+            const platform = (tg.platform || '').toLowerCase();
+            const isFullscreen = Boolean(tg.isFullscreen);
+            let finalTop = totalTop;
+            if (isFullscreen && finalTop === 0) {
+                finalTop = platform === 'ios' ? 92 : 76;
+            }
+
+            root.style.setProperty('--tg-safe-top', `${finalTop}px`);
+            root.style.setProperty('--tg-safe-bottom', `${totalBottom}px`);
+            root.style.setProperty('--tg-safe-left', `${totalLeft}px`);
+            root.style.setProperty('--tg-safe-right', `${totalRight}px`);
+        }
+
+        // Обновление системных цветов Telegram при смене темы
+        function syncTelegramColors(bgColor) {
+            if (!tg) return;
+            try {
+                if (tg.setHeaderColor) tg.setHeaderColor(bgColor);
+                if (tg.setBackgroundColor) tg.setBackgroundColor(bgColor);
+                if (tg.setBottomBarColor) tg.setBottomBarColor(bgColor);
+            } catch (e) {}
+        }
+
+        // Универсальная тактильная отдача (HapticFeedback)
+        function triggerHaptic(type = 'light') {
+            if (tg && tg.HapticFeedback) {
+                try {
+                    if (type === 'success' || type === 'error' || type === 'warning') {
+                        tg.HapticFeedback.notificationOccurred(type);
+                    } else {
+                        tg.HapticFeedback.impactOccurred(type);
+                    }
+                } catch (e) {}
+            }
+        }
 
         function initTelegram() {
             if (tg) {
                 try {
                     tg.ready();
                     tg.expand();
+
+                    // Полноэкранный режим Telegram (Bot API 8.0+)
+                    if (typeof tg.requestFullscreen === 'function') {
+                        try { tg.requestFullscreen(); } catch (e) {}
+                    }
+
                     // Запрет вертикального свайпа закрытия на iOS/Android
                     if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+
+                    // Подписка на изменение безопасных отступов и экрана
+                    applyTelegramSafeAreas();
+                    if (tg.onEvent) {
+                        tg.onEvent('safeAreaChanged', applyTelegramSafeAreas);
+                        tg.onEvent('contentSafeAreaChanged', applyTelegramSafeAreas);
+                        tg.onEvent('fullscreenChanged', applyTelegramSafeAreas);
+                        tg.onEvent('viewportChanged', applyTelegramSafeAreas);
+                    }
 
                     const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
                     if (user) {
@@ -403,6 +474,11 @@
                         if (user.photo_url) {
                             document.getElementById('tgAvatar').src = user.photo_url;
                         }
+                    }
+
+                    // Если тема приложения не задана пользователем вручную — берём тему из Telegram
+                    if (!localStorage.getItem('nf_mode') && tg.colorScheme) {
+                        currentMode = tg.colorScheme === 'light' ? 'light' : 'dark';
                     }
                 } catch (e) {
                     console.warn('TG init skipped:', e);
@@ -463,7 +539,7 @@
         const SURFACES = {
             dark: {
                 surface: '#0f1117', surfaceContainer: '#1a1d26', surfaceContainerHigh: '#252936',
-                onSurface: '#e6e8f0', onSurfaceVariant: '#9aa0b2', outline: '#70768a', outlineVariant: '#2f3445'
+                onSurface: '#e6e8f0', onSurfaceVariant: '#9aa0b2', outline: '#70768a', outlineVariant: 'transparent'
             },
             light: {
                 surface: '#f4f6fa', surfaceContainer: '#ffffff', surfaceContainerHigh: '#edf0f7',
@@ -496,9 +572,7 @@
             }).forEach(([k, v]) => root.style.setProperty(k, v));
 
             document.getElementById('metaThemeColor').setAttribute('content', s.surface);
-            if (tg && tg.setHeaderColor) {
-                try { tg.setHeaderColor(s.surface); } catch (e) {}
-            }
+            syncTelegramColors(s.surface);
 
             const darkBtn = document.getElementById('modeDarkBtn');
             const lightBtn = document.getElementById('modeLightBtn');
@@ -524,6 +598,7 @@
                 btn.innerHTML = isSelected ? '<span class="material-symbols-outlined text-white text-[20px]">check</span>' : '';
                 btn.addEventListener('click', () => {
                     currentAccent = key;
+                    triggerHaptic('light');
                     applyTheme();
                 });
                 grid.appendChild(btn);
@@ -682,6 +757,7 @@
 
         function startAdFlow() {
             if (isMining) return;
+            triggerHaptic('medium');
             const adTotal = Math.floor(Math.random() * 6) + 25;
             let adLeft = adTotal;
 
@@ -718,6 +794,7 @@
         }
 
         function closeAdAndStart() {
+            triggerHaptic('light');
             adModal.classList.add('hidden');
             adModal.classList.remove('flex');
             cancelAnimationFrame(adAnimFrame);
@@ -801,6 +878,7 @@
         // Модалка темы
         const themeModal = document.getElementById('themeModal');
         document.getElementById('themeModalBtn').addEventListener('click', () => {
+            triggerHaptic('light');
             themeModal.classList.remove('hidden');
             themeModal.classList.add('flex');
         });
@@ -808,12 +886,13 @@
             themeModal.classList.add('hidden');
             themeModal.classList.remove('flex');
         });
-        document.getElementById('modeDarkBtn').addEventListener('click', () => { currentMode = 'dark'; applyTheme(); });
-        document.getElementById('modeLightBtn').addEventListener('click', () => { currentMode = 'light'; applyTheme(); });
+        document.getElementById('modeDarkBtn').addEventListener('click', () => { triggerHaptic('light'); currentMode = 'dark'; applyTheme(); });
+        document.getElementById('modeLightBtn').addEventListener('click', () => { triggerHaptic('light'); currentMode = 'light'; applyTheme(); });
 
         // Модалка вывода
         const withdrawModal = document.getElementById('withdrawModal');
         document.getElementById('withdrawBtn').addEventListener('click', () => {
+            triggerHaptic('light');
             withdrawModal.classList.remove('hidden');
             withdrawModal.classList.add('flex');
         });
@@ -824,13 +903,16 @@
         document.getElementById('confirmWithdrawBtn').addEventListener('click', () => {
             const addr = document.getElementById('walletInput').value.trim();
             if (stats.balance < 50) {
+                triggerHaptic('warning');
                 showToast('Минимум для вывода: 50.00 PTS');
                 return;
             }
             if (!addr) {
+                triggerHaptic('warning');
                 showToast('Введите адрес кошелька');
                 return;
             }
+            triggerHaptic('success');
             showToast('Заявка на вывод отправлена!');
             withdrawModal.classList.add('hidden');
             withdrawModal.classList.remove('flex');
